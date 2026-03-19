@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOP LOW CLASS Thailand | บริการให้คำปรึกษาด้านธุรกิจและการเงิน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0A0A0A;
+      --dark-2: #111111;
+      --dark-3: #1A1A1A;
+      --dark-4: #222222;
+      --text: #E8E4DC;
+      --text-muted: #8A8070;
+      --accent: #C9A84C;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Sarabun', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: padding 0.3s;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--dark);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    .logo-sub {
+      font-family: 'Sarabun', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right 0.3s;
+    }
+
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { right: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(201,168,76,0.03) 0%, transparent 50%);
+    }
+
+    .hero-img {
+      position: absolute;
+      right: 60px; top: 50%; transform: translateY(-50%);
+      width: 38%; max-width: 480px;
+      border-radius: 4px;
+      object-fit: cover;
+      opacity: 0.55;
+      mask-image: linear-gradient(to left, black 60%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to left, black 60%, transparent 100%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 700px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      color: #fff;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.35);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 16px 40px;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+    }
+
+    .hero-stat {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+      display: flex;
+      gap: 48px;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .stat-item { text-align: right; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; }
+
+    .section-header { margin-bottom: 64px; }
+
+    .section-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    /* ── SERVICES ── */
+    .services-bg { background: var(--dark-2); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--dark-3);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover { background: var(--dark-4); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      margin-bottom: 24px;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover .service-num { color: rgba(201,168,76,0.15); }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .service-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding-top: 16px;
+      margin-top: auto;
+    }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-text h2 { margin-bottom: 24px; }
+
+    .why-text p {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .why-points { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+
+    .why-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .why-point-icon {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-point-icon svg { width: 12px; height: 12px; fill: var(--gold); }
+
+    .why-point-text {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .why-point-text strong { color: var(--text); font-weight: 500; }
+
+    .why-visual {
+      position: relative;
+    }
+
+    .why-card-main {
+      background: var(--dark-3);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 4px;
+      padding: 40px;
+    }
+
+    .why-card-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .why-card-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .why-card-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .why-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--dark);
+    }
+
+    .why-author-info { font-size: 13px; }
+    .why-author-name { color: #fff; font-weight: 500; }
+    .why-author-title { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+    /* ── CONTACT STRIP ── */
+    .contact-strip {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 80px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .contact-strip h2 {
+      font-size: clamp(24px, 3vw, 38px);
+      max-width: 500px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-2);
+      padding: 60px 60px 40px;
+      border-top: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      header { padding: 16px 24px; }
+      nav ul { gap: 20px; }
+      section { padding: 70px 24px; }
+      .hero { padding: 120px 24px 160px; }
+      .hero-stat { right: 24px; bottom: 40px; gap: 28px; }
+      .stat-num { font-size: 28px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-strip { padding: 60px 24px; flex-direction: column; text-align: center; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="รูป/logo.png" alt="NOP LOW CLASS Logo" style="height:44px;width:44px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="logo-badge" style="display:none;">N</div>
+      <div>
+        <div class="logo-text">NOP LOW CLASS</div>
+        <div class="logo-sub">Thailand</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <img src="รูป/index.png" alt="NOP LOW CLASS" class="hero-img" />
+    <div class="hero-content">
+      <div class="hero-eyebrow">ที่ปรึกษาการเงินสำหรับทุกคน</div>
+      <h1>ฝ่าวิกฤตหนี้<br><em>ด้วยผู้เชี่ยวชาญ</em><br>ที่เข้าใจคุณ</h1>
+      <p class="hero-desc">NOP LOW CLASS Thailand ให้คำปรึกษาด้านธุรกิจและการเงินสำหรับทุกชนชั้น ด้วยความเชี่ยวชาญที่เข้าถึงได้ โปร่งใส และคุ้มค่า</p>
+      <div class="btn-group">
+        <a href="services.html" class="btn-primary">ดูบริการของเรา</a>
+        <a href="contact.html" class="btn-outline">ปรึกษาฟรี</a>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">ปีแห่งประสบการณ์</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">ลูกค้าที่ไว้วางใจ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-bg">
+    <div class="section-header reveal">
+      <div class="section-tag">สิ่งที่เราทำ</div>
+      <h2>บริการหลักของเรา</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <img src="รูป/service-debt.png" alt="บริการจัดการหนี้" style="width:100%;height:140px;object-fit:cover;border-radius:2px;margin-bottom:20px;opacity:0.8;" onerror="this.style.display='none'" />
+        <h3>จัดการหนี้สิน<br>และสภาพคล่อง</h3>
+        <p>วิเคราะห์สถานการณ์หนี้และวางแผนปรับโครงสร้างอย่างเป็นระบบ ฟื้นฟูสภาพคล่องทางการเงินในระยะเวลาที่กำหนด</p>
+        <div class="service-price">เริ่มต้น ฿990 / ครั้ง</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <img src="รูป/service-financial.png" alt="วางแผนการเงิน" style="width:100%;height:140px;object-fit:cover;border-radius:2px;margin-bottom:20px;opacity:0.8;" onerror="this.style.display='none'" />
+        <h3>วางแผนการเงิน<br>พื้นฐาน</h3>
+        <p>สร้างงบประมาณและแผนการออมที่ทำได้จริง พร้อมติดตามผลอย่างต่อเนื่องให้คุณมีชีวิตทางการเงินที่มั่นคง</p>
+        <div class="service-price">฿3,900 เหมาจ่าย</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <img src="รูป/service-entrepreneur.png" alt="บริการผู้ประกอบการ" style="width:100%;height:140px;object-fit:cover;border-radius:2px;margin-bottom:20px;opacity:0.8;" onerror="this.style.display='none'" />
+        <h3>บริการผู้ประกอบการ<br>รายย่อย</h3>
+        <p>ให้คำปรึกษาสำหรับธุรกิจขนาดเล็กและ SME ตั้งแต่วางแผนธุรกิจ ไปจนถึงการจัดการกระแสเงินสด</p>
+        <div class="service-price">฿500 / เดือน (ขั้นต่ำ 3 เดือน)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section>
+    <div class="why-grid">
+      <div class="why-text reveal">
+        <div class="section-tag">ทำไมต้องเรา</div>
+        <h2>การเงินที่ดีไม่ควรเป็นเรื่องของคนรวยเท่านั้น</h2>
+        <p>เราก่อตั้งขึ้นเพราะเชื่อว่าทุกคนสมควรได้รับคำปรึกษาทางการเงินที่มีคุณภาพ ไม่ว่าจะมีทรัพย์สินเท่าใด NOP LOW CLASS คือสะพานเชื่อมระหว่างความรู้ทางการเงินและคนทั่วไป</p>
+        <ul class="why-points">
+          <li class="why-point">
+            <div class="why-point-icon"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>
+            <div class="why-point-text"><strong>ราคาที่เข้าถึงได้</strong> — ออกแบบโครงสร้างราคาให้เหมาะกับทุกระดับรายได้</div>
+          </li>
+          <li class="why-point">
+            <div class="why-point-icon"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>
+            <div class="why-point-text"><strong>ผู้เชี่ยวชาญจากสถาบันการเงิน</strong> — ประสบการณ์จากระบบที่เคยทำงาน</div>
+          </li>
+          <li class="why-point">
+            <div class="why-point-icon"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-5"/></svg></div>
+            <div class="why-point-text"><strong>โปร่งใสและตรงไปตรงมา</strong> — ไม่มีค่าธรรมเนียมซ่อน ไม่มีดอกเบี้ยทบต้น</div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual reveal">
+        <div class="why-card-main">
+          <div class="why-card-label">วิสัยทัศน์ของเรา</div>
+          <div class="why-card-quote">"มุ่งมั่นที่จะเป็นผู้นำด้านการให้คำปรึกษาทางการเงินที่ทุกคนเข้าถึงได้"</div>
+          <div class="why-card-author">
+            <div class="why-avatar">N</div>
+            <div class="why-author-info">
+              <div class="why-author-name">คุณนพพร บุญรอด</div>
+              <div class="why-author-title">ผู้ก่อตั้ง NOP LOW CLASS Thailand</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="contact-strip reveal">
+    <h2>พร้อมเริ่มต้น<br><em style="color:var(--gold);font-style:normal;">การเดินทางทางการเงิน</em>ของคุณ?</h2>
+    <a href="contact.html" class="btn-primary">ติดต่อเราวันนี้</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-badge">N</div>
+          <div>
+            <div class="logo-text">NOP LOW CLASS</div>
+            <div class="logo-sub">Thailand</div>
+          </div>
+        </div>
+        <p>บริการให้คำปรึกษาด้านธุรกิจและการเงินสำหรับทุกชนชั้น ก่อตั้งปี 2560 ใน Chonburi ประเทศไทย</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          <li><a href="services.html">บริการ</a></li>
+          <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อ</h4>
+        <ul>
+          <li><a href="#">Chonburi, Amata Nakorn</a></li>
+          <li><a href="tel:0844433322">084-443-3322</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NOP LOW CLASS Thailand. สงวนลิขสิทธิ์.</span>
+      <span>Chonburi, Thailand</span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

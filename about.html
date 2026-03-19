@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับเรา | NOP LOW CLASS Thailand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A;
+      --dark: #0A0A0A; --dark-2: #111111; --dark-3: #1A1A1A; --dark-4: #222222;
+      --text: #E8E4DC; --text-muted: #8A8070;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Sarabun', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,10,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .logo-badge { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; color: var(--dark); flex-shrink: 0; }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.05em; line-height: 1.2; }
+    .logo-sub { font-family: 'Sarabun', sans-serif; font-size: 10px; font-weight: 400; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
+    nav ul { list-style: none; display: flex; gap: 40px; }
+    nav a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 100%; height: 1px; background: var(--gold); transition: right 0.3s; }
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { right: 0; }
+
+    .page-hero {
+      padding: 160px 60px 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    }
+    .page-hero-content { position: relative; max-width: 640px; }
+    .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: #fff; margin-bottom: 20px; }
+    h1 em { font-style: normal; color: var(--gold); }
+    .page-hero p { font-size: 16px; font-weight: 300; color: var(--text-muted); max-width: 480px; line-height: 1.8; }
+
+    section { padding: 90px 60px; }
+    .section-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 20px; }
+
+    /* HISTORY */
+    .history-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .history-text p { font-size: 16px; font-weight: 300; color: var(--text-muted); line-height: 1.9; margin-bottom: 20px; }
+    .history-year {
+      font-family: 'Playfair Display', serif; font-size: 120px; font-weight: 900;
+      color: rgba(201,168,76,0.06); line-height: 1; margin-bottom: 8px;
+    }
+
+    /* FOUNDER */
+    .founder-section { background: var(--dark-2); }
+    .founder-card {
+      display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: start;
+      background: var(--dark-3); border: 1px solid rgba(201,168,76,0.1); border-radius: 4px;
+      padding: 56px;
+    }
+    .founder-photo-area { text-align: center; }
+    .founder-avatar {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 900; font-size: 56px; color: var(--dark);
+      margin: 0 auto 16px;
+    }
+    .founder-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #fff; text-align: center; }
+    .founder-title { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-align: center; margin-top: 4px; }
+    .founder-bio h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+    .founder-bio p { font-size: 15px; font-weight: 300; color: var(--text-muted); line-height: 1.9; margin-bottom: 16px; }
+
+    /* MISSION VISION */
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .mv-card { background: var(--dark-3); padding: 48px 40px; position: relative; overflow: hidden; }
+    .mv-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 16px; margin-top: 8px; }
+    .mv-card p { font-size: 15px; font-weight: 300; color: var(--text-muted); line-height: 1.9; }
+    .mv-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+
+    footer {
+      background: var(--dark-2); padding: 60px 60px 40px;
+      border-top: 1px solid rgba(201,168,76,0.08);
+    }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .footer-brand p { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.8; margin-top: 16px; max-width: 280px; }
+    .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { text-decoration: none; font-size: 14px; font-weight: 300; color: var(--text-muted); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      header { padding: 16px 24px; }
+      nav ul { gap: 20px; }
+      .page-hero { padding: 120px 24px 60px; }
+      section { padding: 60px 24px; }
+      .history-layout { grid-template-columns: 1fr; gap: 40px; }
+      .founder-card { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-badge">N</div>
+      <div>
+        <div class="logo-text">NOP LOW CLASS</div>
+        <div class="logo-sub">Thailand</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">Our Story</div>
+      <h1>เกี่ยวกับ<br><em>NOP LOW CLASS</em></h1>
+      <p>เราเชื่อว่าการเงินที่ดีไม่ควรเป็นสิทธิพิเศษของคนร่ำรวยเท่านั้น ทุกคนควรได้รับคำปรึกษาที่มีคุณภาพ ในราคาที่เข้าถึงได้</p>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <section>
+    <div class="history-layout">
+      <div class="history-text reveal">
+        <div class="section-tag">ประวัติแบรนด์</div>
+        <h2>เริ่มต้นจากความ<br>ไม่พอใจในระบบ</h2>
+        <p>NOP LOW CLASS ก่อตั้งขึ้นในปี 2560 โดยคุณนพพร บุญรอด ผู้มีประสบการณ์ยาวนานในสถาบันการเงินชั้นนำ แต่รู้สึกผิดหวังกับระบบที่มักให้ความสำคัญเฉพาะลูกค้าที่ร่ำรวย</p>
+        <p>วันนั้นเขาตัดสินใจสร้างบริษัทที่ยึดมั่นในพันธกิจเดียว คือ ทำให้คำปรึกษาทางการเงินคุณภาพสูงเป็นสิ่งที่ทุกคนในสังคมไทยเข้าถึงได้</p>
+        <p>จากออฟฟิศเล็กๆ ใน Chonburi วันนี้เราให้บริการลูกค้าแล้วกว่า 500 ราย ทั่วประเทศ</p>
+      </div>
+      <div class="reveal">
+        <div class="history-year">2560</div>
+        <p style="font-size:14px;color:var(--text-muted);">ปีที่ก่อตั้ง NOP LOW CLASS Thailand</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="founder-section">
+    <div class="section-tag reveal">ผู้ก่อตั้ง</div>
+    <div class="founder-card reveal">
+      <div class="founder-photo-area">
+        <img src="รูป/founder.png" alt="คุณนพพร บุญรอด" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(201,168,76,0.4);margin:0 auto 16px;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="founder-avatar" style="display:none;">N</div>
+        <div class="founder-name">คุณนพพร บุญรอด</div>
+        <div class="founder-title">Founder & CEO</div>
+      </div>
+      <div class="founder-bio">
+        <h3>นพพร "นพ" บุญรอด</h3>
+        <p>ผู้ก่อตั้งและซีอีโอของ NOP LOW CLASS Thailand มีประสบการณ์มากกว่า 10 ปีในวงการการเงินและธนาคาร ก่อนที่จะออกมาก่อตั้งบริษัทของตนเอง</p>
+        <p>ความเชี่ยวชาญของเขาครอบคลุมด้านการจัดการหนี้ การวางแผนการเงินส่วนบุคคล และการให้คำปรึกษาแก่ผู้ประกอบการรายย่อย</p>
+        <p>คุณนพเชื่อมั่นว่า "การเงินที่ดีสร้างชีวิตที่ดีได้" และนั่นคือหัวใจของทุกสิ่งที่ NOP LOW CLASS ทำ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section>
+    <div class="section-tag reveal">พันธกิจและวิสัยทัศน์</div>
+    <h2 class="reveal" style="margin-bottom:48px;">สิ่งที่ขับเคลื่อนเรา</h2>
+    <div class="mv-grid">
+      <div class="mv-card reveal">
+        <div class="mv-tag">Mission · พันธกิจ</div>
+        <h3>มอบบริการที่ทุกคนเข้าถึงได้</h3>
+        <p>ให้คำปรึกษาด้านต่างๆ ที่ท่านต้องการ โดยผู้เชี่ยวชาญที่ผ่านประสบการณ์จริง ท่านไม่ต้องเสียเวลาไปลองผิดลองถูก เพราะเราลองมาให้แล้ว</p>
+      </div>
+      <div class="mv-card reveal">
+        <div class="mv-tag">Vision · วิสัยทัศน์</div>
+        <h3>ผู้นำด้านการเงินสำหรับทุกคน</h3>
+        <p>มุ่งมั่นที่จะเป็นผู้นำด้านการให้คำปรึกษาทางการเงินที่ทุกคนเข้าถึงได้ เพื่อสร้างความเข้มแข็งและยกระดับคุณภาพชีวิตให้กับคนทุกชนชั้นในสังคม</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-badge">N</div>
+          <div>
+            <div class="logo-text">NOP LOW CLASS</div>
+            <div class="logo-sub">Thailand</div>
+          </div>
+        </div>
+        <p>บริการให้คำปรึกษาด้านธุรกิจและการเงินสำหรับทุกชนชั้น ก่อตั้งปี 2560 ใน Chonburi</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          <li><a href="services.html">บริการ</a></li>
+          <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อ</h4>
+        <ul>
+          <li><a href="#">Chonburi, Amata Nakorn</a></li>
+          <li><a href="tel:0844433322">084-443-3322</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NOP LOW CLASS Thailand. สงวนลิขสิทธิ์.</span>
+      <span>Chonburi, Thailand</span>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

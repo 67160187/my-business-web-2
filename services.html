@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บริการ | NOP LOW CLASS Thailand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C; --gold-light: #E8C97A;
+      --dark: #0A0A0A; --dark-2: #111111; --dark-3: #1A1A1A; --dark-4: #222222;
+      --text: #E8E4DC; --text-muted: #8A8070;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'Sarabun', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 60px; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .logo-badge { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; color: var(--dark); flex-shrink: 0; }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.05em; line-height: 1.2; }
+    .logo-sub { font-family: 'Sarabun', sans-serif; font-size: 10px; font-weight: 400; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; }
+    nav ul { list-style: none; display: flex; gap: 40px; }
+    nav a { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 100%; height: 1px; background: var(--gold); transition: right 0.3s; }
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { right: 0; }
+
+    .page-hero { padding: 160px 60px 80px; position: relative; overflow: hidden; border-bottom: 1px solid rgba(201,168,76,0.08); }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(201,168,76,0.05) 0%, transparent 70%); }
+    .page-hero-content { position: relative; max-width: 640px; }
+    .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: #fff; margin-bottom: 20px; }
+    h1 em { font-style: normal; color: var(--gold); }
+    .page-hero p { font-size: 16px; font-weight: 300; color: var(--text-muted); max-width: 480px; line-height: 1.8; }
+
+    section { padding: 90px 60px; }
+    .section-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 20px; }
+
+    /* SERVICE DETAILS */
+    .service-detail {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      border: 1px solid rgba(201,168,76,0.1); margin-bottom: 2px;
+    }
+    .service-detail:nth-child(even) { direction: rtl; }
+    .service-detail:nth-child(even) > * { direction: ltr; }
+    .service-detail-text { padding: 56px 48px; background: var(--dark-3); }
+    .service-detail-visual { background: var(--dark-4); display: flex; align-items: center; justify-content: center; padding: 56px 48px; min-height: 320px; position: relative; overflow: hidden; }
+    .service-detail-visual::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%); }
+    .service-big-num { font-family: 'Playfair Display', serif; font-size: 160px; font-weight: 900; color: rgba(201,168,76,0.07); line-height: 1; position: relative; }
+    .service-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .service-detail h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 16px; line-height: 1.3; }
+    .service-detail p { font-size: 15px; font-weight: 300; color: var(--text-muted); line-height: 1.9; margin-bottom: 24px; }
+    .service-includes { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .service-includes li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 300; color: var(--text-muted); }
+    .service-includes li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+    .price-tag { display: inline-block; background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05)); border: 1px solid rgba(201,168,76,0.3); border-radius: 2px; padding: 12px 24px; font-size: 18px; font-weight: 500; color: var(--gold); }
+
+    /* PRICING TABLE */
+    .pricing-section { background: var(--dark-2); }
+    .pricing-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+    .pricing-table th { background: var(--dark-3); padding: 16px 24px; text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(201,168,76,0.15); }
+    .pricing-table td { padding: 20px 24px; font-size: 14px; font-weight: 300; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+    .pricing-table tr:hover td { background: rgba(201,168,76,0.03); }
+    .pricing-table td:first-child { color: var(--text); font-weight: 400; }
+    .pricing-table td.price { color: var(--gold); font-weight: 500; font-size: 16px; }
+
+    .btn-primary { display: inline-block; padding: 16px 40px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--dark); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 2px; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.35); }
+
+    .contact-strip { background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04)); border-top: 1px solid rgba(201,168,76,0.2); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 80px 60px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .contact-strip h2 { font-size: clamp(24px, 3vw, 38px); max-width: 500px; }
+
+    footer { background: var(--dark-2); padding: 60px 60px 40px; border-top: 1px solid rgba(201,168,76,0.08); }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .footer-brand p { font-size: 14px; font-weight: 300; color: var(--text-muted); line-height: 1.8; margin-top: 16px; max-width: 280px; }
+    .footer-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { text-decoration: none; font-size: 14px; font-weight: 300; color: var(--text-muted); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      header { padding: 16px 24px; }
+      nav ul { gap: 20px; }
+      .page-hero { padding: 120px 24px 60px; }
+      section { padding: 60px 24px; }
+      .service-detail { grid-template-columns: 1fr; direction: ltr; }
+      .service-detail:nth-child(even) { direction: ltr; }
+      .service-detail-text { padding: 36px 28px; }
+      .service-detail-visual { min-height: 160px; padding: 36px 28px; }
+      .contact-strip { padding: 60px 24px; flex-direction: column; text-align: center; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-badge">N</div>
+      <div>
+        <div class="logo-text">NOP LOW CLASS</div>
+        <div class="logo-sub">Thailand</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="about.html">เกี่ยวกับเรา</a></li>
+        <li><a href="services.html">บริการ</a></li>
+        <li><a href="contact.html">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow">Our Services</div>
+      <h1>บริการ<br><em>ครบวงจร</em></h1>
+      <p>เราออกแบบบริการให้ตรงกับความต้องการของคุณ ด้วยราคาที่โปร่งใสและผู้เชี่ยวชาญที่ผ่านประสบการณ์จริง</p>
+    </div>
+  </div>
+
+  <!-- SERVICE 1 -->
+  <section style="padding:0;">
+    <div class="service-detail reveal">
+      <div class="service-detail-text">
+        <div class="service-tag">Service 01</div>
+        <h3>จัดการหนี้สินและสภาพคล่อง<br>(Debt Management & Liquidity)</h3>
+        <p>วิเคราะห์และวางแผนปรับโครงสร้างหนี้ให้เหมาะกับสถานการณ์ของคุณ ด้วยแนวทางที่เป็นรูปธรรมและทำได้จริง</p>
+        <ul class="service-includes">
+          <li>วิเคราะห์ภาระหนี้ทั้งหมดอย่างละเอียด</li>
+          <li>วางแผนการชำระหนี้แบบเร่งด่วน</li>
+          <li>เจรจากับเจ้าหนี้แทนลูกค้า (กรณีพิเศษ)</li>
+          <li>ติดตามความคืบหน้าอย่างสม่ำเสมอ</li>
+        </ul>
+        <div class="price-tag">เริ่มต้น ฿990 / ครั้ง</div>
+      </div>
+      <div class="service-detail-visual">
+        <img src="รูป/service-debt.png" alt="บริการจัดการหนี้" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.35;" onerror="this.style.display='none'" />
+        <div class="service-big-num">01</div>
+      </div>
+    </div>
+
+    <!-- SERVICE 2 -->
+    <div class="service-detail reveal">
+      <div class="service-detail-text">
+        <div class="service-tag">Service 02</div>
+        <h3>วางแผนการเงินพื้นฐาน<br>(Foundational Financial Planning)</h3>
+        <p>สร้างรากฐานทางการเงินที่มั่นคงด้วยการวางงบประมาณและแผนการออมที่ออกแบบมาเฉพาะสำหรับคุณ</p>
+        <ul class="service-includes">
+          <li>วิเคราะห์รายรับ-รายจ่ายในปัจจุบัน</li>
+          <li>สร้างงบประมาณส่วนบุคคลที่ทำได้จริง</li>
+          <li>วางแผนการออมระยะสั้นและระยะยาว</li>
+          <li>ติดตามผลตลอด 1 เดือนแรก</li>
+        </ul>
+        <div class="price-tag">฿3,900 เหมาจ่าย</div>
+      </div>
+      <div class="service-detail-visual">
+        <img src="รูป/service-financial.png" alt="วางแผนการเงิน" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.35;" onerror="this.style.display='none'" />
+        <div class="service-big-num">02</div>
+      </div>
+    </div>
+
+    <!-- SERVICE 3 -->
+    <div class="service-detail reveal">
+      <div class="service-detail-text">
+        <div class="service-tag">Service 03</div>
+        <h3>บริการผู้ประกอบการรายย่อย<br>(Micro-Entrepreneur Services)</h3>
+        <p>สำหรับเจ้าของธุรกิจขนาดเล็กและ SME ที่ต้องการคำแนะนำครบวงจรตั้งแต่วางแผนธุรกิจถึงจัดการกระแสเงินสด</p>
+        <ul class="service-includes">
+          <li>วางแผนธุรกิจและการเงินเบื้องต้น</li>
+          <li>จัดการกระแสเงินสด (Cash Flow)</li>
+          <li>คำปรึกษาด้านการขยายธุรกิจ</li>
+          <li>รายงานสถานะทางการเงินรายเดือน</li>
+        </ul>
+        <div class="price-tag">฿500 / เดือน (ขั้นต่ำ 3 เดือน)</div>
+      </div>
+      <div class="service-detail-visual">
+        <img src="รูป/service-entrepreneur.png" alt="ผู้ประกอบการรายย่อย" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.35;" onerror="this.style.display='none'" />
+        <div class="service-big-num">03</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="section-tag reveal">ตารางราคา</div>
+    <h2 class="reveal">ราคาโปร่งใส ไม่มีค่าธรรมเนียมซ่อน</h2>
+    <table class="pricing-table reveal">
+      <thead>
+        <tr>
+          <th>บริการ</th>
+          <th>ราคา</th>
+          <th>รายละเอียด</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Rapid Debt Restructuring<br><small style="color:var(--text-muted);">วิเคราะห์และแผนหนี้ฉุกเฉิน</small></td>
+          <td class="price">฿990</td>
+          <td>ราคาต่ำสุดเพื่อให้เข้าถึงง่าย คิดต่อครั้ง</td>
+        </tr>
+        <tr>
+          <td>Ground-Level Budgeting<br><small style="color:var(--text-muted);">สร้างงบประมาณส่วนบุคคล</small></td>
+          <td class="price">฿3,900</td>
+          <td>เหมาจ่าย รวมติดตามผล 1 เดือนแรก</td>
+        </tr>
+        <tr>
+          <td>โครงการ "หายใจสะดวก"<br><small style="color:var(--text-muted);">ความช่วยเหลือระยะสั้น</small></td>
+          <td class="price">฿500 / เดือน</td>
+          <td>สัญญา 3 เดือน เน้นช่วยเหลือด่วน</td>
+        </tr>
+        <tr>
+          <td>Micro-Entrepreneur Package<br><small style="color:var(--text-muted);">ผู้ประกอบการรายย่อย</small></td>
+          <td class="price">ติดต่อสอบถาม</td>
+          <td>ออกแบบตามความต้องการเฉพาะ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="contact-strip reveal">
+    <h2>ยังไม่แน่ใจว่า<br><em style="color:var(--gold);font-style:normal;">บริการไหนเหมาะกับคุณ?</em></h2>
+    <a href="contact.html" class="btn-primary">ปรึกษาฟรีวันนี้</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-badge">N</div>
+          <div>
+            <div class="logo-text">NOP LOW CLASS</div>
+            <div class="logo-sub">Thailand</div>
+          </div>
+        </div>
+        <p>บริการให้คำปรึกษาด้านธุรกิจและการเงินสำหรับทุกชนชั้น ก่อตั้งปี 2560 ใน Chonburi</p>
+      </div>
+      <div class="footer-col">
+        <h4>เมนู</h4>
+        <ul>
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          <li><a href="services.html">บริการ</a></li>
+          <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อ</h4>
+        <ul>
+          <li><a href="#">Chonburi, Amata Nakorn</a></li>
+          <li><a href="tel:0844433322">084-443-3322</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NOP LOW CLASS Thailand. สงวนลิขสิทธิ์.</span>
+      <span>Chonburi, Thailand</span>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
